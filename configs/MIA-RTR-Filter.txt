@@ -1,0 +1,17 @@
+Current configuration : 1842 bytes
+version 15.0
+service timestamps debug datetime msec
+service timestamps log datetime msec
+hostname MIA-RTR-Filter
+!
+interface Gi0/0
+ no shutdown
+ ip address 192.168.141.1 255.255.255.0
+ ip access-group 20 in
+!
+interface Gi0/1
+ no shutdown
+ ip address 10.50.0.1 255.255.255.252
+access-list 20 deny 192.168.141.66 0.0.0.0
+access-list 20 permit any 
+end
